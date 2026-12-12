@@ -1,4 +1,4 @@
-const config={linkedin:'https://www.linkedin.com/in/miros-boiko/',cv:'https://drive.google.com/file/d/148bmfh72raNhzDDBW8d2uLyI73G5Y43V/view',duration:[3000,10000,3000],analytics:false}
+const config={linkedin:'https://www.linkedin.com/in/miros-boiko/',cv:'https://drive.google.com/file/d/148bmfh72raNhzDDBW8d2uLyI73G5Y43V/view',duration:[3000,6700,3000],analytics:false}
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const pages=all('section'),bars=all('.progress button'),clock=$('#clock'),arc=$('#arc'),motion=matchMedia('(prefers-reduced-motion: reduce)')
 let index=0,ms=0,last=0,paused=false,active=false,frame=0,ready=false
