@@ -52,9 +52,9 @@ a,button{cursor:pointer;color:inherit;font:inherit;background:none;border:none;p
 #clock.paused:after{content:'';position:absolute;border-left:2cqw solid currentColor;border-block:1.5cqw solid transparent;left:46%}
 #clock.paused #arc{stroke:var(--accent)}
 .progress{position:absolute;bottom:5cqw;width:100%;display:flex;justify-content:center}
-.progress span{width:max(12cqw,44px);height:max(12cqw,44px);display:grid;place-items:center}
-.progress span:after{content:'';width:7cqw;height:1.7cqw;background:#666;border-radius:8px;transition:width .2s}
-.progress span[aria-current=true]:after{background:var(--paper);width:9cqw}
+.progress button{width:max(12cqw,44px);height:max(12cqw,44px);display:grid;place-items:center}
+.progress button:after{content:'';width:7cqw;height:1.7cqw;background:#666;border-radius:8px;transition:width .2s}
+.progress button[aria-current=true]:after{background:var(--paper);width:9cqw}
 :focus-visible{outline:2px solid white;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .links a:after{content:'';width:4cqw;height:4cqw;background:currentColor;clip-path:polygon(10% 0,100% 0,100% 90%,86% 90%,86% 24%,12% 100%,0 88%,76% 14%,10% 14%)}
@@ -119,7 +119,8 @@ body{background-image:radial-gradient(#ffffff18 .8px,transparent 1px)}
 html,body{position:fixed;inset:0;width:100%;height:100%;touch-action:pinch-zoom;overflow:clip;overscroll-behavior:none}
 body{height:100dvh;grid-template-columns:minmax(0,1fr)}
 main{width:min(100%,500px,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .58));overflow:clip}
-.progress{pointer-events:none;user-select:none}
+.progress{user-select:none;z-index:3}
+.progress button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:8px}
 .role{font:normal min(8.35cqw,4.6cqh)/1 Ink;color:var(--paper);rotate:-1.6deg;bottom:7.8cqh}
 .bye{top:57cqh}
 @media (prefers-reduced-motion:reduce){

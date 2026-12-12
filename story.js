@@ -1,6 +1,6 @@
-const config={linkedin:'https://www.linkedin.com/in/miros-boiko/',cv:'https://drive.google.com/file/d/148bmfh72raNhzDDBW8d2uLyI73G5Y43V/view',duration:[5000,10000,3000],analytics:false}
+const config={linkedin:'https://www.linkedin.com/in/miros-boiko/',cv:'https://drive.google.com/file/d/148bmfh72raNhzDDBW8d2uLyI73G5Y43V/view',duration:[3000,10000,3000],analytics:false}
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const pages=all('section'),bars=all('.progress span'),clock=$('#clock'),arc=$('#arc'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+const pages=all('section'),bars=all('.progress button'),clock=$('#clock'),arc=$('#arc'),motion=matchMedia('(prefers-reduced-motion: reduce)')
 let index=0,ms=0,last=0,paused=false,active=false,frame=0,ready=false
 const fraction=(t,start,end)=>Math.max(0,Math.min(1,(t-start)/(end-start)))
 const ease=t=>1-(1-t)**3
@@ -62,7 +62,7 @@ function setup(page){
  page.querySelectorAll('[data-count]').forEach(n=>{
   const [value,a,z]=n.dataset.count.split(' ').map(Number)
   n.style.cssText='font-variant-numeric:tabular-nums;display:inline-block;text-align:right;min-width:'+String(value).length+'ch'
-  effects.push(t=>{const v=Math.floor(value*ease(fraction(t,a,z)));if(n.textContent!==String(v))n.textContent=v})
+  effects.push(t=>{const v=Math.floor(value*fraction(t,a,z));if(n.textContent!==String(v))n.textContent=v})
  })
  page.querySelectorAll('path[data-time]').forEach(n=>{
   const [a,z]=n.dataset.time.split(' ').map(Number);n.setAttribute('pathLength',1);n.style.strokeDasharray=1
@@ -107,6 +107,7 @@ function show(next,method){
  eventLog(['intro_view','achievements_view','contact_view'][index],method)
  if(index===2)eventLog('story_complete',method)
 }
+bars.forEach((bar,i)=>bar.onclick=()=>show(i,'navigation'))
 clock.onclick=()=>{if(!ready)return;if(index<2&&motion.matches){show(index+1,'next');return}if(index===2){eventLog('replay_click');show(0,'replay')}else{paused=!paused;if(paused)eventLog('story_pause');sync()}}
 document.onkeydown=e=>{
  if(e.code==='Space'&&!e.target.closest('a,button')){e.preventDefault();clock.click()}
